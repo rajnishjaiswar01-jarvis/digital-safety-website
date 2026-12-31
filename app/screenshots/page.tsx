@@ -1,14 +1,16 @@
 import type { Metadata } from "next";
 import { Info } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
+import { buildPageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/layout/page-hero";
 import { ScreenshotGallery } from "@/components/screenshots/screenshot-gallery";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Screenshots",
   description:
     "Preview gallery for real Digital Safety Android screenshots. Placeholder frames are displayed until genuine device captures are provided.",
-};
+  path: "/screenshots",
+});
 
 export default function ScreenshotsPage() {
   return (

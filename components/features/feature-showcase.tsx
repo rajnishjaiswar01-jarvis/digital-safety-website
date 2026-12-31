@@ -79,6 +79,11 @@ export function FeatureShowcase() {
                   >
                     {feature.permissionRequirement}: {feature.permissionLabel}
                   </Badge>
+                  {feature.optionalPermissionLabel ? (
+                    <Badge tone="neutral" className="text-left leading-snug">
+                      Optional: {feature.optionalPermissionLabel}
+                    </Badge>
+                  ) : null}
                 </div>
 
                 <h2 className="mt-5 font-display text-2xl font-semibold tracking-[-0.025em] text-fg sm:text-3xl">
@@ -127,12 +132,36 @@ export function FeatureShowcase() {
                       className="mt-0.5 h-3.5 w-3.5 shrink-0 text-fg-muted"
                       aria-hidden="true"
                     />
-                    <div>
-                      <dt className="inline font-medium text-fg">Permission: </dt>
-                      <dd className="inline text-fg-secondary">
-                        {feature.permissionLabel} ({feature.permissionRequirement})
-                      </dd>
-                    </div>
+                    {feature.optionalPermissionLabel ? (
+                      <div className="space-y-1">
+                        <div>
+                          <dt className="inline font-medium text-fg">
+                            Required:{" "}
+                          </dt>
+                          <dd className="inline text-fg-secondary">
+                            {feature.permissionLabel}
+                          </dd>
+                        </div>
+                        <div>
+                          <dt className="inline font-medium text-fg">
+                            Optional:{" "}
+                          </dt>
+                          <dd className="inline text-fg-secondary">
+                            {feature.optionalPermissionLabel}
+                          </dd>
+                        </div>
+                      </div>
+                    ) : (
+                      <div>
+                        <dt className="inline font-medium text-fg">
+                          Permission:{" "}
+                        </dt>
+                        <dd className="inline text-fg-secondary">
+                          {feature.permissionLabel} (
+                          {feature.permissionRequirement})
+                        </dd>
+                      </div>
+                    )}
                   </div>
                   <div className="flex items-start gap-2">
                     <HardDrive

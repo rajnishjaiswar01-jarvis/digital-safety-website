@@ -8,16 +8,18 @@ import {
   Smartphone,
 } from "lucide-react";
 import { HOW_IT_WORKS_STEPS } from "@/config/features";
+import { buildPageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/layout/page-hero";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { SectionHeader } from "@/components/ui/section-header";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "How It Works",
   description:
     "Understand how Digital Safety uses Android UsageStatsManager, Room Database, and optional AccessibilityService in plain language.",
-};
+  path: "/how-it-works",
+});
 
 export default function HowItWorksPage() {
   return (

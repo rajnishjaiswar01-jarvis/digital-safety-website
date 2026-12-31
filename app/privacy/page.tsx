@@ -2,15 +2,17 @@ import type { Metadata } from "next";
 import { AlertCircle } from "lucide-react";
 import { PRIVACY_SECTIONS } from "@/config/privacy";
 import { SITE_CONFIG } from "@/config/site";
+import { buildPageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/layout/page-hero";
 import { PrivacyToc } from "@/components/privacy/privacy-toc";
 import { Badge } from "@/components/ui/badge";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Privacy & Permissions",
   description:
     "How Digital Safety handles Usage Access, optional AccessibilityService browser-domain tracking, local Room storage, and open items awaiting confirmation.",
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   return (

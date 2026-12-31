@@ -10,7 +10,8 @@ export interface SocialLink {
 }
 
 const rawSiteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://digitalsafety.example";
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
+  "https://digital-safety-website-iota.vercel.app";
 
 const rawSupportEmail =
   process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() ||

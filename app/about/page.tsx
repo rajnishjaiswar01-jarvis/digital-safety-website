@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowUpRight, Mail, ShieldCheck, Smartphone } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
+import { buildPageMetadata } from "@/lib/seo";
 import { ABOUT_FAQ } from "@/config/faq";
 import { PageHero } from "@/components/layout/page-hero";
 import { Badge } from "@/components/ui/badge";
@@ -8,11 +9,12 @@ import { CopyButton } from "@/components/ui/copy-button";
 import { SectionHeader } from "@/components/ui/section-header";
 import { FaqAccordion } from "@/components/about/faq-accordion";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "About & Support",
   description:
     "About Digital Safety, an independent Android project focused on digital habits and privacy transparency, plus configurable support contact details.",
-};
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

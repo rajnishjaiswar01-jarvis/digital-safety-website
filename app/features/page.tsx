@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
 import { ArrowRight, Code2, Download } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
+import { buildPageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/layout/page-hero";
 import { FeatureShowcase } from "@/components/features/feature-showcase";
 import { ButtonLink } from "@/components/ui/button";
 import { SectionHeader } from "@/components/ui/section-header";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Features",
   description:
     "Explore Digital Safety's six core Android features: Screen Time Tracking, Digital Wellbeing, Daily Insights, Digital Footprint Analysis, Optional Browser Activity Tracking, and App Usage Limits.",
-};
+  path: "/features",
+});
 
 export default function FeaturesPage() {
   return (

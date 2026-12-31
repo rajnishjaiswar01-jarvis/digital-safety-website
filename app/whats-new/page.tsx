@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import { AlertCircle, ArrowRight, Check } from "lucide-react";
 import { RELEASE_HISTORY } from "@/config/releases-history";
+import { buildPageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/layout/page-hero";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "What's New",
   description:
     "Release notes and milestone history for Digital Safety on Android.",
-};
+  path: "/whats-new",
+});
 
 export default function WhatsNewPage() {
   return (

@@ -17,6 +17,7 @@ export interface AppFeature {
   permission: PermissionKind;
   permissionLabel: string;
   permissionRequirement: "Required" | "Optional" | "None beyond local data";
+  optionalPermissionLabel?: string;
   storageNote: string;
   capabilities: string[];
   limitationsNote?: string;
@@ -90,8 +91,9 @@ export const APP_FEATURES: AppFeature[] = [
       "Digital Footprint Analysis helps you build awareness of the apps you spend time in and understand potential privacy exposure cues derived from available on-device signals.",
     icon: "fingerprint",
     permission: "usage-access",
-    permissionLabel: "Usage Access + Optional Browser",
+    permissionLabel: "Usage Access",
     permissionRequirement: "Required",
+    optionalPermissionLabel: "Browser-domain tracking through AccessibilityService",
     storageNote: "Evaluated locally on your device",
     capabilities: [
       "Surfaces which apps contribute most to your active digital footprint.",

@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
 import { formatReleaseDate, getPublicReleaseInfo } from "@/lib/releases";
+import { buildPageMetadata } from "@/lib/seo";
 import { PageHero } from "@/components/layout/page-hero";
 import { DownloadPanel } from "@/components/download/download-panel";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Download",
   description:
     "Check the latest verified release status, SHA-256 checksum, Android compatibility details, and direct APK download availability for Digital Safety.",
-};
+  path: "/download",
+});
 
 export default async function DownloadPage() {
   const release = await getPublicReleaseInfo();
